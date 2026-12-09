@@ -28,7 +28,7 @@ export function SupportConversation({ scope, requestId }: { scope: Scope; reques
   const [draft, setDraft] = useState("");
   const messages = useLive(scope, `support-thread:${requestId}`, () =>
     scope === "admin" ? api.admin.supportMessages(requestId) : api.support.messages(requestId),
-  { enabled: expanded, refetchInterval: expanded ? 30_000 : false });
+  { enabled: expanded, refetchInterval: expanded ? 60_000 : false });
   const reply = useLiveMutation(scope, (body: string) =>
     scope === "admin" ? api.admin.replyToSupportRequest(requestId, body) : api.support.reply(requestId, body));
 

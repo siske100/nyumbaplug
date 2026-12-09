@@ -8,7 +8,7 @@ import { fmtDate } from "@/lib/format";
 import { SupportConversation } from "@/components/shared/SupportConversation";
 
 export default function Support() {
-  const requests = useLive("landlord", "support-requests", () => api.support.mine(), { refetchInterval: 30_000 });
+  const requests = useLive("landlord", "support-requests", () => api.support.mine(), { refetchInterval: 60_000 });
 
   return (
     <div className="grid gap-4">

@@ -37,7 +37,7 @@ export function NotificationsBell() {
       if (error) throw error;
       return (data ?? []) as AppNotification[];
     },
-    refetchInterval: 30_000,
+    refetchInterval: 60_000,
   });
   const unread = inbox.data?.filter((item) => !item.read_at).length ?? 0;
 

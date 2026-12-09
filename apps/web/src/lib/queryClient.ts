@@ -23,6 +23,7 @@ export const queryClient = new QueryClient({
     queries: {
       staleTime: 30_000,
       gcTime: 5 * 60_000, // private data does not linger in memory
+      refetchInterval: 60_000,
       retry: (count, error) =>
         !(error instanceof ApiError && NEVER_RETRY.has(error.status)) && count < 2,
       retryDelay: (attempt) => Math.min(1000 * 2 ** attempt, 8000) * (0.75 + Math.random() * 0.5),   // spread retries out so a brief outage is not hammered by every phone at once

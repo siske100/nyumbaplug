@@ -6,7 +6,7 @@ type Scope = "public" | "landlord" | "tenant" | "marketer" | "client" | "admin" 
 /** One query hook for every landlord and tenant screen. Keys include the user id so two accounts never share a cache entry. */
 export function useLive<T>(scope: Scope, name: string, fn: () => Promise<T>, opts: { refetchInterval?: number | false; enabled?: boolean } = {}) {
   const uid = useSession().data?.userId ?? "";
-  return useQuery({ queryKey: [scope, uid, name], queryFn: fn, enabled: (scope === "public" || !!uid) && opts.enabled !== false, staleTime: 10_000, refetchInterval: opts.refetchInterval });
+  return useQuery({ queryKey: [scope, uid, name], queryFn: fn, enabled: (scope === "public" || !!uid) && opts.enabled !== false, staleTime: 10_000, refetchInterval: opts.refetchInterval ?? 60_000 });
 }
 
 /** After any change, everything this person is looking at is refreshed, and public search too. Writes are never retried. */

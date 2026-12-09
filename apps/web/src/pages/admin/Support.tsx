@@ -14,7 +14,7 @@ import { fmtDate } from "@/lib/format";
 export default function Support() {
   const [linkCode, setLinkCode] = useState<string | null>(null);
   const [confirmUnlink, setConfirmUnlink] = useState(false);
-  const requests = useLive("admin", "support-inbox", () => api.admin.supportRequests(), { refetchInterval: 30_000 });
+  const requests = useLive("admin", "support-inbox", () => api.admin.supportRequests(), { refetchInterval: 60_000 });
   const update = useLiveMutation("admin", (value: { id: string; status: SupportRequest["status"] }) =>
     api.admin.updateSupportRequest(value.id, value.status));
   const linkTelegram = useLiveMutation("admin", (_value: undefined) => api.admin.createTelegramLink());

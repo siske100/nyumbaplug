@@ -12,7 +12,7 @@ import { qk } from "@/lib/queryKeys";
 export function AdminMfa() {
   const qc = useQueryClient();
   const [code, setCode] = useState("");
-  const begin = useQuery({ queryKey: ["mfa-begin"], queryFn: () => api.mfaBegin(), staleTime: Infinity, gcTime: 0, retry: false });
+  const begin = useQuery({ queryKey: ["mfa-begin"], queryFn: () => api.mfaBegin(), staleTime: Infinity, gcTime: 0, retry: false, refetchInterval: false });
   const verify = useMutation({
     mutationFn: () => api.mfaVerify(begin.data!.factorId, code),
     onSuccess: async () => { await qc.invalidateQueries({ queryKey: qk.session }); },

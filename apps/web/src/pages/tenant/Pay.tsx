@@ -22,7 +22,7 @@ export default function Pay() {
   const [waiting, setWaiting] = useState(false);
   const [celebrate, setCelebrate] = useState(false);
   const before = useRef<{ attemptId: string | null } | null>(null);
-  const home = useLive("tenant", "home", () => api.tenant.home(), { refetchInterval: waiting ? 4000 : false });
+  const home = useLive("tenant", "home", () => api.tenant.home(), { refetchInterval: waiting ? 4000 : 60_000 });
   const pay = useLiveMutation<number, { message: string; amount: number }>("tenant", (amount) => api.tenant.pay(amount));
   // Landlords on platform collection are paid through Paystack: the tenant pays by M-Pesa or card on Paystack's own page.
   const card = useLiveMutation<{ amount: number; channel: RentChannel }, PaystackCheckout>("tenant", (v) => api.tenant.payByPaystack(v.amount, v.channel));

@@ -229,7 +229,7 @@ function Dashboard({ s }: { s: AmbassadorSummary }) {
 }
 
 export default function AmbassadorHome() {
-  const sum = useLive("ambassador", "summary", () => api.ambassador.summary(), { refetchInterval: 30_000 });
+  const sum = useLive("ambassador", "summary", () => api.ambassador.summary(), { refetchInterval: 60_000 });
   const s = sum.data;
   return (
     <div className="grid gap-4">
