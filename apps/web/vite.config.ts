@@ -59,6 +59,7 @@ function pwaPlugin(): Plugin {
         `  try { data = event.data ? event.data.json() : {}; } catch { data = { body: event.data?.text() ?? "" }; }`,
         `  event.waitUntil(self.registration.showNotification(data.title ?? "HousePlug Kenya", {`,
         `    body: data.body ?? "You have a new reminder.",`,
+        `    silent: false,`,
         `    icon: "/pwa-192.png",`,
         `    badge: "/favicon.svg",`,
         `    tag: data.tag ?? "houseplug-reminder",`,

@@ -150,12 +150,21 @@ function NotificationsCard() {
   const unavailable = !push.supported ? "Browser notifications are not available in this browser." : !push.subscribed && !push.publicKey ? "Browser notifications are not set up yet." : "";
   return (
     <Card title="Notifications" note="New messages and reminders, in this browser.">
-      <div className="flex items-center justify-between gap-4">
-        <p className="text-sm text-[var(--hp-text-2)]">{push.subscribed ? "Notifications are on in this browser." : "Notifications are off in this browser."}</p>
-        <Switch on={push.subscribed} label="Browser notifications" disabled={!!unavailable || push.busy} onChange={() => void push.toggle()} />
+      <div className={`flex items-center justify-between gap-4 rounded-[var(--hp-radius-sm)] border p-4 ${push.subscribed ? "border-[color:var(--hp-accent)] bg-[var(--hp-accent-soft)]" : "border-[var(--hp-line)] bg-[var(--hp-surface-sunken)]"}`}>
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="font-semibold">Phone pop-ups</p>
+            <span className={`rounded-full px-2 py-0.5 text-[0.7rem] font-bold uppercase tracking-wide ${push.subscribed ? "bg-[var(--hp-accent)] text-white" : "bg-[var(--hp-surface)] text-[var(--hp-text-3)]"}`}>
+              {push.subscribed ? "On" : "Off"}
+            </span>
+          </div>
+          <p className="mt-1 text-sm text-[var(--hp-text-2)]">Alerts for new messages and reminders on this device.</p>
+        </div>
+        <Switch on={push.subscribed} label={push.subscribed ? "Turn off phone notifications" : "Turn on phone notifications"} disabled={!!unavailable || push.busy} onChange={() => void push.toggle()} />
       </div>
       {unavailable && <p className="text-xs text-[var(--hp-text-3)]">{unavailable}</p>}
       {push.error && <p role="alert" className="text-sm text-[var(--hp-danger)]">{push.error}</p>}
+      <p className="text-xs leading-5 text-[var(--hp-text-3)]">Pop-ups use your device's default notification sound. Allow sound for this site in your browser or device settings; silent mode or Focus can mute alerts.</p>
       <p className="text-xs text-[var(--hp-text-3)]">On iPhone, add this website to your Home Screen first.</p>
     </Card>
   );
