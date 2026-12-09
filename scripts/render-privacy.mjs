@@ -20,6 +20,8 @@ mkdirSync(tmp, { recursive: true });
 const stubs = {
   "@/components/ui/PageHead": `import React from "react"; export const PageHead = ({ title, sub }) => React.createElement("header", null, React.createElement("h1", null, title), sub && React.createElement("p", null, sub));`,
   "@/components/ui/Panel": `import React from "react"; export const Panel = ({ id, children }) => React.createElement("section", { id }, children);`,
+  "@/components/story/House3D": `import React from "react"; export const House3D = ({ style }) => React.createElement("div", { style, "aria-hidden": true });`,
+  "@/components/story/motion": `import React from "react"; export const ReadingBar = () => null; export const Reveal = ({ as = "div", children, className }) => React.createElement(as, { className }, children); export const Words = ({ text, className }) => React.createElement("span", { className }, text);`,
   "react-router-dom": `import React from "react"; export const Link = ({ to, children, className }) => React.createElement("a", { href: to, className }, children); export const useLocation = () => ({ hash: "" });`,
 };
 for (const [name, code] of Object.entries(stubs)) writeFileSync(join(tmp, name.replace(/[@/]/g, "_") + ".mjs"), code);
