@@ -1,0 +1,25 @@
+{
+  "name": "houseplug-kenya",
+  "private": true,
+  "version": "0.2.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build:privacy && npm run build -w apps/web",
+    "build:privacy": "node scripts/render-privacy.mjs",
+    "typecheck": "npm run typecheck -w apps/web",
+    "test:db": "node --test --test-concurrency=1 supabase/tests/*.test.mjs",
+    "test:e2e": "node --experimental-transform-types --no-warnings --test supabase/tests/e2e/*.e2e.mjs",
+    "test:shared": "node --test packages/shared/tests/*.test.mjs",
+    "test:functions": "deno check supabase/functions/*/index.ts && deno test --allow-env --allow-net supabase/functions/tests/",
+    "test": "npm run test:shared && npm run test:db && npm run test:e2e && npm run test:functions"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.10",
+    "deno": "^2.9.6",
+    "supabase": "^3.5.0"
+  }
+}

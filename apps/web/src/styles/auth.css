@@ -1,0 +1,44 @@
+/* Code entry for the email and reset screens. Colours follow the auth card. */
+.otp { display: grid; gap: 0.5rem; --otp-accent: var(--auth-wine, #7c1832); }
+.otp-label { color: #34443c; font-size: 0.83rem; font-weight: 650; }
+.otp-cells { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(0.35rem, 2.2vw, 0.6rem); cursor: text; }
+.otp-cell {
+  position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1.2; min-width: 0;
+  border: 1.5px solid #d6dcd7; border-radius: 12px; background: #fff; color: #202b27;
+  font-size: clamp(1.35rem, 7vw, 1.85rem); font-weight: 700; font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+}
+.otp-cell.is-filled { border-color: #aab5ad; animation: otp-pop 0.16s ease-out; }
+.otp-cell.is-active { border-color: var(--otp-accent); box-shadow: 0 0 0 3px rgb(124 24 50 / 0.14); }
+.otp-cell.is-active:not(.is-filled)::after { content: ""; width: 2px; height: 1.5rem; border-radius: 1px; background: var(--otp-accent); animation: otp-caret 1s steps(1) infinite; }
+.otp-input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; color: transparent; caret-color: transparent; font-size: 16px; opacity: 0.01; }
+.otp-input:focus { outline: none; }
+.otp-note { min-height: 1.25rem; margin: 0; color: #68766f; font-size: 0.82rem; }
+.otp-paste { justify-self: start; padding: 0.25rem 0; background: none; border: 0; color: var(--otp-accent); font-size: 0.84rem; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.otp[data-status="checking"] .otp-cell { border-color: #aab5ad; background: #f7f8f6; animation: otp-wait 0.9s ease-in-out infinite; }
+.otp[data-status="checking"] .otp-cell:nth-child(2) { animation-delay: 0.07s; } .otp[data-status="checking"] .otp-cell:nth-child(3) { animation-delay: 0.14s; }
+.otp[data-status="checking"] .otp-cell:nth-child(4) { animation-delay: 0.21s; } .otp[data-status="checking"] .otp-cell:nth-child(5) { animation-delay: 0.28s; }
+.otp[data-status="checking"] .otp-cell:nth-child(6) { animation-delay: 0.35s; }
+.otp[data-status="wrong"] .otp-cells { animation: otp-shake 0.45s ease; }
+.otp[data-status="wrong"] .otp-cell { border-color: #be123c; background: #fff5f6; color: #be123c; }
+.otp[data-status="wrong"] .otp-note { color: #b4233b; }
+.otp[data-status="accepted"] .otp-cell { border-color: #1d7a4d; background: #f0faf4; color: #1d7a4d; }
+.otp[data-status="accepted"] .otp-note { color: #1d7a4d; }
+
+@keyframes otp-pop { from { transform: scale(0.9); } to { transform: scale(1); } }
+@keyframes otp-caret { 50% { opacity: 0; } }
+@keyframes otp-wait { 50% { transform: translateY(-3px); } }
+@keyframes otp-shake { 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+@media (prefers-reduced-motion: reduce) {
+  .otp-cell, .otp-cells { animation: none !important; transition: none; }
+  .otp-cell.is-active:not(.is-filled)::after { animation: none; }
+}
+
+.auth-forgot { margin: -0.4rem 0 0; text-align: right; font-size: 0.82rem; }
+.auth-forgot a, .auth-linklike { color: var(--auth-wine, #7c1832); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.auth-linklike { padding: 0; background: none; border: 0; font: inherit; font-weight: 650; cursor: pointer; }
+
+/* Plain list in the hero: no icon chips */
+.auth-benefits li { gap: 0; padding-left: 1.1rem; position: relative; font-weight: 500; }
+.auth-benefits li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: #ffb26f; }
