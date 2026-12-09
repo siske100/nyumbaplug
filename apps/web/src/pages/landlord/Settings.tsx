@@ -37,11 +37,13 @@ function Card({ title, note, children, className }: { title: string; note?: stri
   );
 }
 
-function Switch({ on, onChange, disabled, label }: { on: boolean; onChange: () => void; disabled?: boolean; label: string }) {
+function Switch({ on, onChange, disabled, label, describedBy }: { on: boolean; onChange: () => void; disabled?: boolean; label: string; describedBy?: string }) {
   return (
-    <button type="button" role="switch" aria-checked={on} aria-label={label} disabled={disabled} onClick={onChange}
-      className={`relative h-7 w-12 shrink-0 rounded-full border transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 ${on ? "border-transparent bg-[var(--hp-accent)]" : "border-[var(--hp-border-strong)] bg-[var(--hp-surface-sunken)]"}`}>
-      <span className={`absolute top-0.5 size-6 rounded-full bg-white shadow transition-[left] duration-200 ${on ? "left-[1.35rem]" : "left-0.5"}`} />
+    <button type="button" role="switch" aria-checked={on} aria-label={label} aria-describedby={describedBy} disabled={disabled} onClick={onChange}
+      className="grid size-12 shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hp-accent)] disabled:cursor-not-allowed disabled:opacity-50">
+      <span aria-hidden className={`relative h-7 w-12 rounded-full border transition-colors duration-200 motion-reduce:transition-none ${on ? "border-transparent bg-[var(--hp-accent)]" : "border-[var(--hp-border-strong)] bg-[var(--hp-surface-sunken)]"}`}>
+        <span className={`absolute left-0.5 top-0.5 size-6 rounded-full bg-white shadow transition-transform duration-200 motion-reduce:transition-none ${on ? "translate-x-5" : "translate-x-0"}`} />
+      </span>
     </button>
   );
 }
@@ -158,9 +160,9 @@ function NotificationsCard() {
               {push.subscribed ? "On" : "Off"}
             </span>
           </div>
-          <p className="mt-1 text-sm text-[var(--hp-text-2)]">Alerts for new messages and reminders on this device.</p>
+          <p id="phone-notifications-description" className="mt-1 text-sm text-[var(--hp-text-2)]">Alerts for new messages and reminders on this device.</p>
         </div>
-        <Switch on={push.subscribed} label={push.subscribed ? "Turn off phone notifications" : "Turn on phone notifications"} disabled={!!unavailable || push.busy} onChange={() => void push.toggle()} />
+        <Switch on={push.subscribed} label="Phone notifications" describedBy="phone-notifications-description" disabled={!!unavailable || push.busy} onChange={() => void push.toggle()} />
       </div>
       {unavailable && <p className="text-xs text-[var(--hp-text-3)]">{unavailable}</p>}
       {push.error && <p role="alert" className="text-sm text-[var(--hp-danger)]">{push.error}</p>}
